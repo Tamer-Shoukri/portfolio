@@ -121,7 +121,7 @@ export const projects: Project[] = [
     name: "Math Tug-of-War",
     tagline: "A 2D browser arcade game.",
     description:
-      "A two-player arcade game where players race to answer addition, subtraction, and multiplication questions — every correct answer pulls a shared rope toward their side, and the first to drag the opponent past the boundary wins. Includes a local two-player mode and a difficulty-scaled AI opponent.",
+      "A two-player arcade game where players race to answer math questions — every correct answer pulls a shared rope toward their side, and the first to drag the opponent past the boundary wins. Hot streaks trigger power pulls, wrong answers lock you out so mashing loses ground, and animated characters strain, stumble and celebrate. Local two-player or vs a difficulty-scaled AI.",
     role: "Solo developer",
     tech: ["Phaser 3", "TypeScript", "Vite"],
     year: "2026",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       { label: "Code", url: "https://github.com/Tamer-Shoukri/math-tug-of-war" },
     ],
     image: "/projects/math-tug-of-war.jpg",
-    imageAlt: "Math Tug-of-War title screen with blue and red players and mode and difficulty options",
+    imageAlt: "Math Tug-of-War gameplay: the blue player lands a power pull as the red player strains near the line, with a cheering crowd",
     accent: "#7fb0e6",
   },
   {
