@@ -15,7 +15,7 @@ export const primaryLink = (p: Project) => p.links[0];
 
 const accentStyle = (p: Project) => ({ "--accent": p.accent }) as React.CSSProperties;
 
-export function SelectScene({ cursor, onPick }: { cursor: number; onPick: (i: number) => void }) {
+export function SelectScene({ cursor, credits, onPick }: { cursor: number; credits: number; onPick: (i: number) => void }) {
   const p = projects[cursor];
   return (
     <div className="scene scene-select">
@@ -43,7 +43,7 @@ export function SelectScene({ cursor, onPick }: { cursor: number; onPick: (i: nu
       </div>
       <p className="hint">↑↓ CHOOSE · ENTER LOAD · ESC EXIT</p>
       <div className="footer-row">
-        <span>CREDIT 1</span>
+        <span>CREDIT {credits}</span>
         <span>PLAYER 1</span>
       </div>
     </div>
@@ -53,8 +53,14 @@ export function SelectScene({ cursor, onPick }: { cursor: number; onPick: (i: nu
 export function LoadingScene({ p }: { p: Project }) {
   return (
     <div className="scene scene-loading" style={accentStyle(p)}>
+      <div className="cart-stage" aria-hidden>
+        <div className="cart">
+          <span className="cart-grip" />
+          <span className="cart-label">{shortName(p).toUpperCase()}</span>
+        </div>
+        <div className="cart-slot" />
+      </div>
       <p className="loading-label">LOADING</p>
-      <p className="loading-name">{shortName(p).toUpperCase()}</p>
       <div className="loading-bar" aria-hidden>
         <span />
       </div>
@@ -62,7 +68,7 @@ export function LoadingScene({ p }: { p: Project }) {
   );
 }
 
-export function GameScene({ p, index, page }: { p: Project; index: number; page: number }) {
+export function GameScene({ p, index, page, onTurn }: { p: Project; index: number; page: number; onTurn: () => void }) {
   const pages = pageCount(p);
   return (
     <div className="scene scene-game" style={accentStyle(p)}>
@@ -122,8 +128,12 @@ export function GameScene({ p, index, page }: { p: Project; index: number; page:
           ))}
         </div>
         <span className="game-hint">
-          {pages > 1 && <span className="pager">◀ {page + 1}/{pages} ▶</span>}
-          {p.links.length ? "ENTER PLAY · " : ""}ESC BACK
+          {pages > 1 && (
+            <button type="button" className="pager" onClick={onTurn} aria-label="Next page">
+              ◀ {page + 1}/{pages} ▶
+            </button>
+          )}
+          <span className="keys">{p.links.length ? "ENTER PLAY · " : ""}ESC BACK</span>
         </span>
       </footer>
     </div>

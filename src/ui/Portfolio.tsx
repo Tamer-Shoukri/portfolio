@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { profile, projects, experience, education, skills, type Project } from "@/data/content";
 
@@ -59,6 +60,9 @@ function Nav() {
           {initials(profile.name)}
         </a>
         <nav className="nav-links">
+          <Link href="/" className="eyebrow" style={{ color: "#ff3ea5" }}>
+            ▶ Arcade
+          </Link>
           <a href="#projects" className="eyebrow">
             Projects
           </a>

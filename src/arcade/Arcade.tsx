@@ -1,10 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { profile, projects } from "@/data/content";
 import { PixelStars } from "./PixelStars";
 import { HallOfFameScene, LibraryScene, PowerUpsScene, TitleScene } from "./scenes";
 import { GameScene, LoadingScene, SelectScene, pageCount, primaryLink } from "./cartridge";
+import { isMuted, setMuted, sfx } from "./sound";
+
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
 /**
  * The arcade cabinet. A tiny state machine drives the screen:
@@ -23,7 +27,7 @@ const ATTRACT = ["title", "library", "fame", "power"] as const;
 const SCENE_MS = 7000;
 const IDLE_MS = 30000;
 const BOOT_MS = 1400;
-const LOAD_MS = 900;
+const LOAD_MS = 1500;
 
 export function Arcade() {
   const [phase, setPhase] = useState<Phase>("boot");
@@ -35,7 +39,19 @@ export function Arcade() {
   const [page, setPage] = useState(0);
   const [stick, setStick] = useState<"" | "up" | "down" | "left" | "right">("");
   const [pressed, setPressed] = useState<"" | "start" | "select">("");
+  const [muted, setMutedState] = useState(false);
+  const [cheat, setCheat] = useState(false);
   const idleRef = useRef<ReturnType<typeof setTimeout>>();
+  const konamiRef = useRef(0);
+
+  // Read the saved mute choice after mount (keeps SSR markup stable).
+  useEffect(() => setMutedState(isMuted()), []);
+
+  const toggleMute = () => {
+    setMuted(!muted);
+    setMutedState(!muted);
+    if (muted) sfx.blip();
+  };
   const loadRef = useRef<ReturnType<typeof setTimeout>>();
 
   // Power-on: skip the animation for reduced-motion users.
@@ -82,7 +98,8 @@ export function Arcade() {
   };
 
   const insertCoin = useCallback(() => {
-    setCredits((c) => Math.min(c + 1, 9));
+    sfx.coin();
+    setCredits((c) => Math.min(c + 1, 99));
     setCoinDrop((n) => n + 1);
   }, []);
 
@@ -91,6 +108,7 @@ export function Arcade() {
     setCursor(i);
     setPage(0);
     setPhase("loading");
+    sfx.load();
     loadRef.current = setTimeout(() => setPhase("game"), LOAD_MS);
   }, []);
 
@@ -99,6 +117,7 @@ export function Arcade() {
     if (phase === "attract") {
       // Free play: pressing START drops a coin for you.
       if (credits === 0) insertCoin();
+      setTimeout(sfx.start, 120);
       setGlitch(true);
       setTimeout(() => {
         setPhase("select");
@@ -118,6 +137,7 @@ export function Arcade() {
     (dir: -1 | 1) => {
       tilt(dir < 0 ? "up" : "down");
       if (phase !== "select") return;
+      sfx.blip();
       setCursor((c) => (c + dir + projects.length) % projects.length);
       bumpIdle();
     },
@@ -129,6 +149,7 @@ export function Arcade() {
       tilt(dir < 0 ? "left" : "right");
       if (phase !== "game") return;
       const n = pageCount(projects[cursor]);
+      if (n > 1) sfx.page();
       setPage((pg) => (pg + dir + n) % n);
     },
     [phase, cursor],
@@ -136,6 +157,7 @@ export function Arcade() {
 
   const back = useCallback(() => {
     flash("select");
+    if (phase === "select" || phase === "game" || phase === "loading") sfx.back();
     if (phase === "select") toAttract();
     else if (phase === "game" || phase === "loading") {
       clearTimeout(loadRef.current);
@@ -151,6 +173,18 @@ export function Arcade() {
       if ((tag === "BUTTON" || tag === "A") && (e.key === "Enter" || e.key === " ")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
+      // ↑↑↓↓←→←→BA — the Konami code.
+      const want = KONAMI[konamiRef.current];
+      const hit = k.toLowerCase() === want.toLowerCase();
+      // A stray extra ↑ at the start keeps the run alive (↑↑↑↓↓… still counts).
+      konamiRef.current = hit ? konamiRef.current + 1 : k === "ArrowUp" ? (konamiRef.current === 2 ? 2 : 1) : 0;
+      if (konamiRef.current === KONAMI.length) {
+        konamiRef.current = 0;
+        sfx.cheat();
+        setCredits(99);
+        setCheat(true);
+        setTimeout(() => setCheat(false), 4000);
+      }
       if (k === "Enter" || k === " ") {
         e.preventDefault();
         start();
@@ -190,6 +224,12 @@ export function Arcade() {
 
   return (
     <main className="room">
+      <h1 className="sr-only">
+        {profile.name} — {profile.title}. Interactive arcade portfolio; a plain résumé view is linked below.
+      </h1>
+      <Link href="/resume/" className="resume-link">
+        RESUME VIEW →
+      </Link>
       <div className="cabinet">
         <header className="marquee">
           <span className="marquee-text">{profile.name.toUpperCase()}</span>
@@ -198,7 +238,7 @@ export function Arcade() {
 
         <div className="bezel">
           <div
-            className={`screen phase-${phase}${glitch ? " glitch" : ""}`}
+            className={`screen phase-${phase}${glitch ? " glitch" : ""}${cheat ? " cheat" : ""}`}
             role="region"
             aria-label="Arcade screen"
             aria-live="polite"
@@ -210,9 +250,10 @@ export function Arcade() {
               {phase === "attract" && current === "library" && <LibraryScene />}
               {phase === "attract" && current === "fame" && <HallOfFameScene />}
               {phase === "attract" && current === "power" && <PowerUpsScene />}
-              {phase === "select" && <SelectScene cursor={cursor} onPick={load} />}
+              {phase === "select" && <SelectScene cursor={cursor} credits={credits} onPick={load} />}
               {phase === "loading" && <LoadingScene p={project} />}
-              {phase === "game" && <GameScene p={project} index={cursor} page={page} />}
+              {phase === "game" && <GameScene p={project} index={cursor} page={page} onTurn={() => turn(1)} />}
+              {cheat && <p className="cheat-toast">CHEAT ENABLED · 99 CREDITS</p>}
             </div>
             <div className="scanlines" aria-hidden />
             <div className="vignette" aria-hidden />
@@ -266,6 +307,9 @@ export function Arcade() {
             <span className="slot-text">INSERT COIN</span>
             <span className="slot-price">25¢</span>
             {coinDrop > 0 && <span key={coinDrop} className="coin" aria-hidden />}
+          </button>
+          <button type="button" className="mute" onClick={toggleMute} aria-pressed={!muted}>
+            ♪ SOUND {muted ? "OFF" : "ON"}
           </button>
         </div>
       </div>
