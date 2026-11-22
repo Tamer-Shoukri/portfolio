@@ -1,4 +1,5 @@
 import { education, experience, profile, projects, skills } from "@/data/content";
+import { shortName } from "./cartridge";
 
 /**
  * Attract-mode scenes — the loop a real cabinet plays when nobody's at the
@@ -39,7 +40,7 @@ export function LibraryScene() {
         {projects.map((p, i) => (
           <li key={p.id} style={{ "--accent": p.accent, "--i": i } as React.CSSProperties}>
             <span className="slot">{String(i + 1).padStart(2, "0")}</span>
-            <span className="lib-name">{p.comingSoon ? p.name.split("—")[0].trim() : p.name}</span>
+            <span className="lib-name">{shortName(p)}</span>
             <span className="lib-meta">{p.comingSoon ? "COMING SOON" : p.year}</span>
             <span className="lib-tag">{p.comingSoon ? "???" : p.tagline}</span>
           </li>
@@ -97,36 +98,6 @@ export function PowerUpsScene() {
         ))}
       </ul>
       <p className="blink insert small">{profile.seeking.toUpperCase()}</p>
-    </div>
-  );
-}
-
-/** Stub for milestone 2 — the cartridge select screen after START. */
-export function SelectScene({ cursor, picked }: { cursor: number; picked: number | null }) {
-  return (
-    <div className="scene scene-select">
-      <h2 className="scene-heading">SELECT GAME</h2>
-      <ul className="select-list" role="listbox" aria-label="Projects">
-        {projects.map((p, i) => (
-          <li
-            key={p.id}
-            role="option"
-            aria-selected={i === cursor}
-            className={i === cursor ? "on" : ""}
-            style={{ "--accent": p.accent } as React.CSSProperties}
-          >
-            <span className="cursor">{i === cursor ? "▶" : ""}</span>
-            {p.comingSoon ? p.name.split("—")[0].trim() : p.name.toUpperCase()}
-          </li>
-        ))}
-      </ul>
-      <p className="hint">
-        {picked !== null ? "CARTRIDGES ARRIVE IN THE NEXT BUILD" : "↑↓ CHOOSE · ENTER PLAY · ESC EXIT"}
-      </p>
-      <div className="footer-row">
-        <span>CREDIT 1</span>
-        <span>PLAYER 1</span>
-      </div>
     </div>
   );
 }
