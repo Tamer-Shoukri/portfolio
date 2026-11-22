@@ -1,5 +1,5 @@
 import { education, experience, profile, projects, skills } from "@/data/content";
-import { shortName } from "./cartridge";
+import { asset, shortName } from "./cartridge";
 
 /**
  * Attract-mode scenes — the loop a real cabinet plays when nobody's at the
@@ -77,7 +77,7 @@ export function HallOfFameScene() {
                 <span className="fame-title">{r.title.toUpperCase()}</span>
                 <span className="fame-org">{r.org.toUpperCase()}</span>
               </td>
-              <td className="fame-year">{r.period ? r.period.replace(/\s*—\s*/, "-").toUpperCase() : "----"}</td>
+              <td className="fame-year">{r.period ? r.period.replace(/\s*—\s*/, "-").replace("Expected ", "EXP ").toUpperCase() : "----"}</td>
             </tr>
           ))}
         </tbody>
@@ -108,4 +108,48 @@ function initials() {
     .map((w) => w[0])
     .join("")
     .toUpperCase();
+}
+
+/** "Player 2 — join in": contact links + résumé. Shown in the attract loop and from the select menu. */
+export function ContactScene({ attract = false }: { attract?: boolean }) {
+  // Show the actual address/handle, e.g. "linkedin.com/in/…", not just the label.
+  const value = (label: string, url: string) =>
+    (label === "Email" && profile.email ? profile.email : url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")).toUpperCase();
+  return (
+    <div className="scene scene-contact">
+      <h2 className="scene-heading">PLAYER 2 · JOIN IN</h2>
+      <p className="contact-sub">{profile.seeking.toUpperCase()}</p>
+      <ul className="contact-list">
+        {profile.socials.map((s, i) => (
+          <li key={s.label} style={{ "--i": i } as React.CSSProperties}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn contact-btn"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="contact-kind">{s.label.toUpperCase()}</span>
+              <span className="contact-val">{value(s.label, s.url)}</span>
+            </a>
+          </li>
+        ))}
+        {profile.resumePdf && (
+          <li style={{ "--i": profile.socials.length } as React.CSSProperties}>
+            <a
+              href={asset(profile.resumePdf)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn primary contact-btn"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="contact-kind">RÉSUMÉ</span>
+              <span className="contact-val">DOWNLOAD PDF ↓</span>
+            </a>
+          </li>
+        )}
+      </ul>
+      <p className={attract ? "blink insert small" : "hint"}>{attract ? "INSERT COIN" : "ESC BACK"}</p>
+    </div>
+  );
 }

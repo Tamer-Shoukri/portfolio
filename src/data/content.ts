@@ -55,6 +55,8 @@ export interface Profile {
   seeking: string;
   email?: string;
   socials: { label: string; url: string }[];
+  /** Résumé PDF under /public (base path is prefixed at render time). */
+  resumePdf?: string;
 }
 
 export const profile: Profile = {
@@ -63,8 +65,14 @@ export const profile: Profile = {
   title: "Computer Science Student · Software Developer",
   tagline: "Building polished software that solves real problems.",
   seeking: "Open to internships & co-ops",
-  // Email intentionally omitted until confirmed.
-  socials: [{ label: "GitHub", url: "https://github.com/Tamer-Shoukri" }],
+  // Contact details + résumé confirmed by Tamer 2026-11-20.
+  email: "tamershoukri321@gmail.com",
+  socials: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/tamer-shoukri-58441b3a5/" },
+    { label: "Email", url: "mailto:tamershoukri321@gmail.com" },
+    { label: "GitHub", url: "https://github.com/Tamer-Shoukri" },
+  ],
+  resumePdf: "/Tamer_Shoukri_Resume.pdf",
 };
 
 /** Reusable skill list (verified). */
@@ -148,29 +156,42 @@ export const projects: Project[] = [
   },
 ];
 
-/** Experience — exactly as verified. Bullets/dates omitted where not provided. */
+/** Experience — matches Tamer's résumé (updated 2026-11-20). */
 export const experience: ExperienceItem[] = [
   {
-    role: "AI Trainer",
-    org: "Outlier",
-    period: "2025 — 2026",
-    bullets: [],
+    role: "Benchmark Engineer",
+    org: "AfterQuery Experts",
+    period: "2026",
+    bullets: [
+      "Design benchmark tasks and scoring criteria to evaluate AI model reasoning, accuracy, and problem-solving.",
+      "Review model outputs, identify recurring failure patterns, and document findings.",
+    ],
   },
   {
-    role: "Benchmark Engineer",
-    org: "AfterQuery",
-    bullets: [],
+    role: "AI Trainer, Project Aether",
+    org: "Outlier",
+    period: "2025 — 2026",
+    bullets: [
+      "Evaluate AI-generated responses for accuracy, reasoning, and quality; analyze prompts and provide written feedback.",
+    ],
+  },
+  {
+    role: "Computer Technician",
+    org: "Self-Employed",
+    period: "2022 — 2025",
+    bullets: ["Built custom PCs, upgraded components, and diagnosed hardware and software issues for clients."],
   },
   {
     role: "Site Operator",
-    org: "DECO Windshield Repair",
-    bullets: [],
+    org: "Deco Windshield Repair",
+    period: "2025 — 2026",
+    bullets: ["Managed daily site operations and sales."],
   },
   {
-    role: "Sales, Inventory & Event Operations",
+    role: "Cashier & Sales Associate",
     org: "London Rock Comic Con",
     period: "2024 — 2026",
-    bullets: [],
+    bullets: ["Handled sales and inventory."],
   },
 ];
 
@@ -178,7 +199,7 @@ export const education: EducationItem[] = [
   {
     school: "Western University",
     program: "Bachelor of Science in Computer Science · Minor in Software Engineering",
-    period: "2024 — Present",
+    period: "Expected 2028",
     details: [],
   },
 ];

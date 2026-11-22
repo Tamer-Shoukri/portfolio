@@ -658,6 +658,57 @@ body {
   cursor: pointer;
 }
 
+/* Contact (Player 2) */
+.contact-sub {
+  font-family: var(--crt);
+  font-size: calc(3.4 * var(--u));
+  color: var(--neon-cyan);
+  margin: calc(-2 * var(--u)) 0 calc(3 * var(--u));
+}
+.contact-list {
+  list-style: none;
+  width: calc(74 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(2.2 * var(--u));
+}
+.contact-list li { animation: slide-in 0.35s steps(5) both; animation-delay: calc(var(--i) * 0.15s); }
+.contact-btn {
+  --accent: var(--neon-pink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(2 * var(--u));
+}
+.contact-list li:nth-child(2) .contact-btn { --accent: var(--neon-cyan); }
+.contact-list li:nth-child(3) .contact-btn { --accent: var(--neon-green); }
+.contact-btn.primary { --accent: var(--neon-yellow); }
+.contact-kind { flex: none; }
+.contact-val {
+  font-family: var(--crt);
+  font-size: calc(3 * var(--u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-contact .hint,
+.scene-contact .insert { margin-top: auto; }
+.preview-contact {
+  border: calc(0.5 * var(--u)) solid var(--neon-pink);
+  box-shadow: 0 0 calc(2 * var(--u)) rgba(255, 62, 165, 0.6);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: calc(1.6 * var(--u));
+  font-size: calc(3.2 * var(--u));
+  color: var(--neon-pink);
+  text-align: center;
+}
+.preview-contact .preview-tag { color: #c9c2ff; font-size: calc(2.6 * var(--u)); }
+.select-list li.select-contact { margin-top: calc(1.6 * var(--u)); }
+
 /* Cartridge insert */
 .cart-stage {
   position: relative;
@@ -977,6 +1028,7 @@ body {
   .game-title { font-size: calc(3.2 * var(--u)); text-align: center; }
   .pager { font-size: calc(3.4 * var(--u)); padding: calc(1 * var(--u)) calc(1.6 * var(--u)); border: calc(0.3 * var(--u)) solid var(--accent); }
   .game-locked .game-desc { max-width: none; }
+  .contact-list { width: 100%; }
   .cabinet { width: calc(var(--screen-w) + 32px); }
   .marquee { margin: 10px 8px 0; }
   .bezel { margin: 10px 8px 0; padding: 8px; }
@@ -999,6 +1051,7 @@ body {
   .powerups li,
   .logo-line,
   .how li,
+  .contact-list li,
   .cart,
   .cheat .crt-content,
   .preview,

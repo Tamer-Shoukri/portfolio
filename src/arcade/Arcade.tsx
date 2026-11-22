@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { profile, projects } from "@/data/content";
 import { PixelStars } from "./PixelStars";
-import { HallOfFameScene, LibraryScene, PowerUpsScene, TitleScene } from "./scenes";
+import { ContactScene, HallOfFameScene, LibraryScene, PowerUpsScene, TitleScene } from "./scenes";
 import { GameScene, LoadingScene, SelectScene, pageCount, primaryLink } from "./cartridge";
 import { isMuted, setMuted, sfx } from "./sound";
 
@@ -22,8 +22,10 @@ const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "Ar
  *              └──────────── ESC ────────────┘
  */
 
-type Phase = "boot" | "attract" | "select" | "loading" | "game";
-const ATTRACT = ["title", "library", "fame", "power"] as const;
+type Phase = "boot" | "attract" | "select" | "loading" | "game" | "contact";
+const ATTRACT = ["title", "library", "fame", "power", "contact"] as const;
+// Select menu = every project cartridge + a final "Player 2 · Contact" entry.
+const MENU = projects.length + 1;
 const SCENE_MS = 7000;
 const IDLE_MS = 30000;
 const BOOT_MS = 1400;
@@ -106,6 +108,11 @@ export function Arcade() {
   const load = useCallback((i: number) => {
     clearTimeout(idleRef.current);
     setCursor(i);
+    if (i === projects.length) {
+      sfx.start();
+      setPhase("contact");
+      return;
+    }
     setPage(0);
     setPhase("loading");
     sfx.load();
@@ -138,7 +145,7 @@ export function Arcade() {
       tilt(dir < 0 ? "up" : "down");
       if (phase !== "select") return;
       sfx.blip();
-      setCursor((c) => (c + dir + projects.length) % projects.length);
+      setCursor((c) => (c + dir + MENU) % MENU);
       bumpIdle();
     },
     [phase, bumpIdle],
@@ -157,9 +164,9 @@ export function Arcade() {
 
   const back = useCallback(() => {
     flash("select");
-    if (phase === "select" || phase === "game" || phase === "loading") sfx.back();
+    if (phase !== "attract" && phase !== "boot") sfx.back();
     if (phase === "select") toAttract();
-    else if (phase === "game" || phase === "loading") {
+    else if (phase === "game" || phase === "loading" || phase === "contact") {
       clearTimeout(loadRef.current);
       setPhase("select");
       bumpIdle();
@@ -220,7 +227,7 @@ export function Arcade() {
   );
 
   const current = ATTRACT[scene];
-  const project = projects[cursor];
+  const project = projects[Math.min(cursor, projects.length - 1)];
 
   return (
     <main className="room">
@@ -250,6 +257,8 @@ export function Arcade() {
               {phase === "attract" && current === "library" && <LibraryScene />}
               {phase === "attract" && current === "fame" && <HallOfFameScene />}
               {phase === "attract" && current === "power" && <PowerUpsScene />}
+              {phase === "attract" && current === "contact" && <ContactScene attract />}
+              {phase === "contact" && <ContactScene />}
               {phase === "select" && <SelectScene cursor={cursor} credits={credits} onPick={load} />}
               {phase === "loading" && <LoadingScene p={project} />}
               {phase === "game" && <GameScene p={project} index={cursor} page={page} onTurn={() => turn(1)} />}

@@ -16,7 +16,8 @@ export const primaryLink = (p: Project) => p.links[0];
 const accentStyle = (p: Project) => ({ "--accent": p.accent }) as React.CSSProperties;
 
 export function SelectScene({ cursor, credits, onPick }: { cursor: number; credits: number; onPick: (i: number) => void }) {
-  const p = projects[cursor];
+  const onContact = cursor === projects.length;
+  const p = projects[Math.min(cursor, projects.length - 1)];
   return (
     <div className="scene scene-select">
       <h2 className="scene-heading">SELECT GAME</h2>
@@ -35,11 +36,29 @@ export function SelectScene({ cursor, credits, onPick }: { cursor: number; credi
               <span>{shortName(q).toUpperCase()}</span>
             </li>
           ))}
+          <li
+            role="option"
+            aria-selected={onContact}
+            className={`select-contact${onContact ? " on" : ""}`}
+            style={{ "--accent": "#ff3ea5" } as React.CSSProperties}
+            onClick={() => onPick(projects.length)}
+          >
+            <span className="cursor">{onContact ? "▶" : ""}</span>
+            <span>PLAYER 2 · CONTACT</span>
+          </li>
         </ul>
-        <div className="preview" style={accentStyle(p)} key={p.id}>
-          <Shot p={p} />
-          <p className="preview-tag">{p.comingSoon ? "CARTRIDGE LOCKED" : p.tagline}</p>
-        </div>
+        {onContact ? (
+          <div className="preview preview-contact" key="contact">
+            <p className="blink">PLAYER 2</p>
+            <p>PRESS START</p>
+            <p className="preview-tag">LinkedIn · Email · GitHub · Résumé</p>
+          </div>
+        ) : (
+          <div className="preview" style={accentStyle(p)} key={p.id}>
+            <Shot p={p} />
+            <p className="preview-tag">{p.comingSoon ? "CARTRIDGE LOCKED" : p.tagline}</p>
+          </div>
+        )}
       </div>
       <p className="hint">↑↓ CHOOSE · ENTER LOAD · ESC EXIT</p>
       <div className="footer-row">

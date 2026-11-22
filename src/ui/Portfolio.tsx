@@ -390,7 +390,7 @@ function Contact() {
             Let&apos;s build something.
           </h2>
           <p style={{ color: "var(--fg-dim)", fontSize: 16, maxWidth: 520, margin: "0 auto 28px" }}>
-            Open to internship and co-op opportunities. The best way to reach me right now is GitHub.
+            Open to internship and co-op opportunities. Email or LinkedIn is the fastest way to reach me.
           </p>
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
             {profile.socials.map((s) => (
@@ -398,6 +398,11 @@ function Contact() {
                 {s.label} ↗
               </a>
             ))}
+            {profile.resumePdf && (
+              <a href={asset(profile.resumePdf)} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                Résumé (PDF) ↓
+              </a>
+            )}
           </div>
         </div>
       </div>
