@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/content";
+
+// Pixel display font for headings + a readable CRT terminal font for body
+// text. next/font self-hosts both at build time (no runtime Google request).
+const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel", display: "swap" });
+const crt = VT323({ weight: "400", subsets: ["latin"], variable: "--font-crt", display: "swap" });
 
 // Public URL of the deployed site. Link previews (LinkedIn, Slack, iMessage)
 // need absolute URLs for og:image, so everything resolves against this.
@@ -31,12 +37,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0c12",
+  themeColor: "#07040f",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${pixel.variable} ${crt.variable}`}>
       <body>{children}</body>
     </html>
   );

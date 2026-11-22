@@ -1,11 +1,6 @@
-import { Starfield } from "@/ui/Starfield";
-import { Portfolio } from "@/ui/Portfolio";
+import { Arcade } from "@/arcade/Arcade";
+import "@/arcade/arcade.css";
 
 export default function Home() {
-  return (
-    <>
-      <Starfield />
-      <Portfolio />
-    </>
-  );
+  return <Arcade />;
 }
