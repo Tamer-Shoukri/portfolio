@@ -80,6 +80,7 @@ export const skills: string[] = [
   "Python",
   "Java",
   "C",
+  "SQL",
   "TypeScript",
   "JavaScript",
   "HTML",
@@ -198,7 +199,7 @@ export const experience: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     school: "Western University",
-    program: "Bachelor of Science in Computer Science · Minor in Software Engineering",
+    program: "Bachelor of Science in Computer Science · Pursuing a Minor in Statistics",
     period: "Expected 2028",
     details: [],
   },
