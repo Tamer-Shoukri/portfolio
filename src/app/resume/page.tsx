@@ -5,7 +5,7 @@ import { profile } from "@/data/content";
 
 // The quick-scan version for recruiters: same content.ts, plain readable layout.
 export const metadata: Metadata = {
-  title: `${profile.name} — Résumé view`,
+  title: `${profile.name} — Resume view`,
   alternates: { canonical: "https://tamer-shoukri.github.io/portfolio/resume/" },
 };
 

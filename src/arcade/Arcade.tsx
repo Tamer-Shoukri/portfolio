@@ -232,7 +232,7 @@ export function Arcade() {
   return (
     <main className="room">
       <h1 className="sr-only">
-        {profile.name} — {profile.title}. Interactive arcade portfolio; a plain résumé view is linked below.
+        {profile.name} — {profile.title}. Interactive arcade portfolio; a plain resume view is linked below.
       </h1>
       <Link href="/resume/" className="resume-link">
         RESUME VIEW →

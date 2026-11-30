@@ -400,7 +400,7 @@ function Contact() {
             ))}
             {profile.resumePdf && (
               <a href={asset(profile.resumePdf)} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                Résumé (PDF) ↓
+                Resume (PDF) ↓
               </a>
             )}
           </div>

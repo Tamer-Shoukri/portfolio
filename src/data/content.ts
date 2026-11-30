@@ -55,7 +55,7 @@ export interface Profile {
   seeking: string;
   email?: string;
   socials: { label: string; url: string }[];
-  /** Résumé PDF under /public (base path is prefixed at render time). */
+  /** Resume PDF under /public (base path is prefixed at render time). */
   resumePdf?: string;
 }
 
@@ -65,7 +65,7 @@ export const profile: Profile = {
   title: "Computer Science Student · Software Developer",
   tagline: "Building polished software that solves real problems.",
   seeking: "Open to internships & co-ops",
-  // Contact details + résumé confirmed by Tamer 2026-11-20.
+  // Contact details + resume confirmed by Tamer 2026-11-20.
   email: "tamershoukri321@gmail.com",
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/tamer-shoukri-58441b3a5/" },
@@ -157,7 +157,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Experience — matches Tamer's résumé (updated 2026-11-20). */
+/** Experience — matches Tamer's resume (updated 2026-11-20). */
 export const experience: ExperienceItem[] = [
   {
     role: "Benchmark Engineer",

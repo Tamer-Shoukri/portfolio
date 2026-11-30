@@ -51,7 +51,7 @@ export function SelectScene({ cursor, credits, onPick }: { cursor: number; credi
           <div className="preview preview-contact" key="contact">
             <p className="blink">PLAYER 2</p>
             <p>PRESS START</p>
-            <p className="preview-tag">LinkedIn · Email · GitHub · Résumé</p>
+            <p className="preview-tag">LinkedIn · Email · GitHub · Resume</p>
           </div>
         ) : (
           <div className="preview" style={accentStyle(p)} key={p.id}>

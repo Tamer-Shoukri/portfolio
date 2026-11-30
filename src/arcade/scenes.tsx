@@ -110,7 +110,7 @@ function initials() {
     .toUpperCase();
 }
 
-/** "Player 2 — join in": contact links + résumé. Shown in the attract loop and from the select menu. */
+/** "Player 2 — join in": contact links + resume. Shown in the attract loop and from the select menu. */
 export function ContactScene({ attract = false }: { attract?: boolean }) {
   // Show the actual address/handle, e.g. "linkedin.com/in/…", not just the label.
   const value = (label: string, url: string) =>
